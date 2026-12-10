@@ -13,7 +13,8 @@
 ## 🇺🇸 English
 
 Custom firmware for the **SNES Super EverDrive (clone)** that shows **each game's cover art** next to the game
-list, plus a Windows tool that converts your images and prepares everything for the SD card.
+list, plus **SNES Cover Tools**, a Windows program that reads the SD card, finds covers for your games, writes
+everything to the card and installs the firmware.
 
 <p align="center"><img src="https://raw.githubusercontent.com/Guga-Tavinho/Tavinho-SNES-Covers/main/ferramenta.png" width="560" alt="Cover editor tool screen"></p>
 
@@ -36,65 +37,78 @@ Everything else works like the original firmware: loading games, saves (SRAM), o
 
 ### Requirements
 
-- **Windows 10 or 11 (64-bit)** for the tool. Nothing to install (no Python needed).
-- An **SNES Super EverDrive clone**. The firmware is based on this cartridge's **OS v12**.
-- Cover images (**PNG, JPG, BMP, GIF or WEBP**).
+- **Windows 10 or 11 (64-bit)** for the tool. Nothing to install (not even Python). Internet is only needed to
+  download the firmware and the online covers.
+- A **SNES Super EverDrive clone**. The firmware is based on that cartridge's **OS v12**.
 
-### Installing the tool
+### Download
 
-1. Download **`SNES Super Everdrive Covers Editor.zip`** from the *Releases* page.
-2. **Extract** the zip to a folder (do not run the program from inside the zip).
-3. Open **`SNES Super Everdrive Covers Editor.exe`**. Always keep the **`_internal`** folder next to the `.exe`.
+- **SNES Cover Tools:** download **`SNES-Cover-Tools.exe`** from the [*Releases*](https://github.com/Guga-Tavinho/Tavinho-SNES-Covers/releases). It is a single file: no
+  installation, just open it. The program is in English, Portuguese and Spanish.
+- **Firmware:** SNES Cover Tools itself downloads the latest version and copies it to the card. To do it by hand,
+  download `os-capas-….smc` from the latest firmware release in the [*Releases*](https://github.com/Guga-Tavinho/Tavinho-SNES-Covers/releases) and copy it to the root of
+  the card.
 
-> Windows may show "Windows protected your PC" (new program without a digital signature). Click
+> Windows may show "Windows protected your PC" (new program, no digital signature). Click
 > **More info → Run anyway**.
 
 ### How to use
 
-> The tool's interface is in **Portuguese**. Below, the screen labels are shown exactly as they appear,
-> with the translation in parentheses.
+The tool works like the Mega Drive and Master System cover tools: choose the SD card at the top of the window and
+use the pages in the menu on the left.
 
-**1. Capas, ROMs e saída** (covers, ROMs and output)
-- **Pasta das capas** (covers folder): the folder with your images. The image name should be similar to the ROM name
-  (e.g. `Super Metroid (Japan, USA).png`). The tool matches them automatically even with small differences
-  (region, version, `(Rev 1)`, `[!]`…).
-- **Pastas de ROMs** (ROM folders): where your ROMs are (`.sfc`, `.smc`, `.fig`, `.swc`). It can be the SD card itself;
-  subfolders are included.
-- **Pasta de saída** (output folder): where the files are generated.
+**1. Install the firmware (once)**
+1. In **Install firmware**, click **Install to card**. The program downloads the firmware from the latest release
+   and copies it to the root of the card.
+2. Put the card in the Super EverDrive, turn on the console and go to **toolbox → update os**.
+3. Choose the **`os-capas-….smc`** file, press **Start** and confirm with **B (YES)**.
+4. Wait until it finishes (step1, step2, step3); the console restarts by itself.
 
-In the left list, **"Mostrar só capas das minhas ROMs"** (show only covers of my ROMs) shows only the images
-that will be used, and **"Ver ROMs sem capa…"** (see ROMs without cover) lists the ROMs that didn't find an image.
+After that, to change or add covers just write again: no need to reinstall the firmware.
 
-**2. Prévia da capa** (cover preview) — click a cover in the list to see how it looks on the SNES.
+**2. Add covers** (**My games** page)
+- The list shows the games on the card (`.sfc`, `.smc`, `.fig`, `.swc`, subfolders included) and which already have
+  a cover.
+- **Look for covers online:** downloads covers from this repository's [`covers`](covers) folder, by game name.
+- **Look for covers locally:** uses images from a folder on your computer (**PNG, JPG, BMP, GIF or WEBP**). The image
+  name should look like the ROM name (e.g. `Super Metroid (Japan, USA).png`); small differences (region, version,
+  `(Rev 1)`, `[!]`…) are matched automatically.
+- **Choose cover…** or **Search online…:** picks the cover of a single game.
+- The preview shows the **SNES screen** with the cover already converted, just like on the TV. Click it to zoom.
+
+**3. Adjust each cover** (**Adjust cover…** button)
 
 | Option | What it does |
 |---|---|
-| **Formato** (format) | Horizontal 128×96 (US boxes) or vertical 96×128 (Japanese/European boxes). |
-| **Nitidez** (sharpness, 10–200%) | Enhances edges and text when shrinking the image. |
-| **Enquadramento** (framing) | **recortar o centro** (crop center), **esticar** (stretch), **caber** (fit, black borders) or **manual**. |
-| **Manual** | Drag the golden frame on the original image: corners resize it, the mouse wheel zooms in/out. The frame may go past the image (the extra area becomes black). |
-| **Definir padrão** (set default) | Applies the choice to every cover without its own setting. |
-| **Previews** | Original, the cover as the SNES shows it, and the **console screen** (same as on the TV). |
+| **Format** | Horizontal 128×96 (US boxes) or vertical 96×128 (Japanese/European boxes). |
+| **Framing** | **Crop** (fills the cover), **stretch**, **fit** (black borders) or **manual** (drag the yellow box; the mouse wheel zooms). |
+| **Sharpness** (10–200%) | Enhances edges and lettering when shrinking the image. Default is 70%. |
 
-Each cover's settings are saved in `capas_config_snes.json`, inside the covers folder.
+The default format for covers without their own settings is in **Write to card**.
 
-**3. Gerar** (generate)
-1. Under **Cartão SD** (SD card), click **Adicionar caminho…** (add path) and choose the root of the card (e.g. `F:\`).
-2. Keep **"copiar também a firmware para o cartão"** (also copy the firmware to the card) checked (the first time).
-   The tool downloads the latest firmware from the GitHub [*Releases*](https://github.com/Guga-Tavinho/Tavinho-SNES-Covers/releases); without internet, it uses the copy that comes with it.
-3. Click **GERAR COVERS.BIN** (generate). This goes to the card:
-   - `SEVD\COVERS.BIN` (the covers)
-   - `os-capas-v4.smc` (the firmware, at the root of the card)
+**4. Write** (**Write to card** page)
+1. Click **Write covers to card**. All covers go into a single file, `SEVD\COVERS.BIN`; the old file is kept in the
+   reports folder.
+2. Put the card in the Super EverDrive and browse your games.
 
-**4. Install the firmware on the console (only once)**
-1. Turn on the console and go to **toolbox → update os**.
-2. Choose **`os-capas-v4.smc`**, press **Start** and confirm with **B (YES)**.
-3. Wait until it finishes (step1, step2, step3); the console restarts by itself.
+On the same page:
+- The table shows each folder with its games and items, and warns when it goes over 200 items.
+- **Organize games…** splits the games of a folder into subfolders by letter (`0-9`, `A`, `B`… or `A-B`, `C-D`…).
+  Each game moves with its save (`.srm`), and its cover keeps working.
+- **Delete covers without a game** removes from `COVERS.BIN` covers of games no longer on the card.
+- **My games** can also **delete all covers** and **export the list of games without a cover**.
 
-If you prefer to do it by hand, download `os-capas-v4.smc` from the latest firmware release on the
-[*Releases*](https://github.com/Guga-Tavinho/Tavinho-SNES-Covers/releases) page and copy it to the root of the card.
+**5. Alphabetical order**
 
-After that, to change or add covers, just **generate again** — there's no need to reinstall the firmware.
+The Super EverDrive OS sorts the list by the **first 2 letters** of the name only, so games starting the same way
+(several "Super …") were out of order. The **Keep games in alphabetical order on the card** option (ticked by
+default) writes the files in an order calculated so the console shows a **fully alphabetical list**, folders first,
+with no need for FatSorter.
+- Files only move inside the card: nothing is deleted or copied.
+- Works on **FAT32** (or FAT16) cards, the format the EverDrive uses.
+- If the card is removed halfway, the program warns next time and puts the files back.
+
+Covers and choices are kept on the PC, in `%LOCALAPPDATA%\SNES-Cover-Tools`.
 
 ### Buttons in the file browser
 
@@ -111,10 +125,10 @@ After that, to change or add covers, just **generate again** — there's no need
 - **Up to 4,000 covers** per card (**3,851** if any cover is vertical).
 - **Up to 200 items per folder** (limit of the cartridge's original OS).
 - **No accented letters:** the console font has none; they are shown as spaces.
-- **List order:** the original OS sorts by the **first 2 letters** only; games starting the same way
-  (e.g. several "Super …") may be out of order among themselves.
+- **List order:** the original OS sorts by the **first 2 letters** only. SNES Cover Tools writes the files in an
+  order that makes the list come out fully alphabetical (see above).
 - The list shows **13 characters** of the name; the bar shows up to **60 characters**.
-- The cover is found by the **ROM file name**. If you rename a ROM, generate `COVERS.BIN` again.
+- The cover is found by the **ROM file name**. If you rename a ROM, write the covers again.
   ROMs with the same name in different folders share the same cover.
 - Made and tested for the **Super EverDrive clone with OS v12**. Other versions/models were not tested.
 
