@@ -84,6 +84,7 @@ Los ajustes de cada carátula se guardan en `capas_config_snes.json`, dentro de 
 **3. Gerar** (generar)
 1. En **Cartão SD** (tarjeta SD), haz clic en **Adicionar caminho…** (añadir ruta) y elige la raíz de la tarjeta (ej.: `F:\`).
 2. Deja marcado **"copiar também a firmware para o cartão"** (copiar también la firmware a la tarjeta) (la primera vez).
+   La herramienta descarga la firmware más reciente de las [*Releases*](https://github.com/Guga-Tavinho/Tavinho-SNES-Covers/releases) de GitHub; sin internet, usa la copia que trae.
 3. Haz clic en **GERAR COVERS.BIN** (generar). Se copia a la tarjeta:
    - `SEVD\COVERS.BIN` (las carátulas)
    - `os-capas-v4.smc` (la firmware, en la raíz de la tarjeta)
@@ -92,6 +93,9 @@ Los ajustes de cada carátula se guardan en `capas_config_snes.json`, dentro de 
 1. Enciende la consola y ve a **toolbox → update os**.
 2. Elige **`os-capas-v4.smc`**, pulsa **Start** y confirma con **B (YES)**.
 3. Espera a que termine (step1, step2, step3); la consola se reinicia sola.
+
+Si prefieres hacerlo a mano, descarga `os-capas-v4.smc` de la release de firmware más reciente, en las
+[*Releases*](https://github.com/Guga-Tavinho/Tavinho-SNES-Covers/releases), y cópialo a la raíz de la tarjeta.
 
 Después, para cambiar o añadir carátulas, solo hay que **generar de nuevo** — no hace falta reinstalar la
 firmware.

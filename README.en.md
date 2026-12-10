@@ -81,6 +81,7 @@ Each cover's settings are saved in `capas_config_snes.json`, inside the covers f
 **3. Gerar** (generate)
 1. Under **Cartão SD** (SD card), click **Adicionar caminho…** (add path) and choose the root of the card (e.g. `F:\`).
 2. Keep **"copiar também a firmware para o cartão"** (also copy the firmware to the card) checked (the first time).
+   The tool downloads the latest firmware from the GitHub [*Releases*](https://github.com/Guga-Tavinho/Tavinho-SNES-Covers/releases); without internet, it uses the copy that comes with it.
 3. Click **GERAR COVERS.BIN** (generate). This goes to the card:
    - `SEVD\COVERS.BIN` (the covers)
    - `os-capas-v4.smc` (the firmware, at the root of the card)
@@ -89,6 +90,9 @@ Each cover's settings are saved in `capas_config_snes.json`, inside the covers f
 1. Turn on the console and go to **toolbox → update os**.
 2. Choose **`os-capas-v4.smc`**, press **Start** and confirm with **B (YES)**.
 3. Wait until it finishes (step1, step2, step3); the console restarts by itself.
+
+If you prefer to do it by hand, download `os-capas-v4.smc` from the latest firmware release on the
+[*Releases*](https://github.com/Guga-Tavinho/Tavinho-SNES-Covers/releases) page and copy it to the root of the card.
 
 After that, to change or add covers, just **generate again** — there's no need to reinstall the firmware.
 
